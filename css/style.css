@@ -338,3 +338,25 @@ footer { background: var(--gs); border-top: 1px solid var(--gl2); padding: 2.5re
 .page-header .section-label { color: var(--gf); }
 .page-header h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; margin-bottom: .75rem; }
 .page-header p { opacity: .88; max-width: 600px; }
+
+/* ── ADDITIONAL STYLES ── */
+.accent-red { border-left: 4px solid #e53e3e; }
+.accent-orange { border-left: 4px solid #dd6b20; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+@media (max-width: 768px) { .two-col { grid-template-columns: 1fr; } }
+.about-highlights { display: flex; flex-direction: column; gap: 1rem; }
+.highlight-item { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem; background: var(--wh); border-radius: 12px; border: 1px solid var(--gl2); }
+.hi-icon { font-size: 1.5rem; flex-shrink: 0; }
+.highlight-item strong { font-size: .95rem; display: block; margin-bottom: .2rem; }
+.highlight-item span { font-size: .85rem; color: var(--is); }
+.feedback-card { border-left: 4px solid var(--gm); }
+.feedback-quote { font-style: italic; font-size: .95rem; color: var(--gd); font-weight: 600; margin-bottom: .75rem; padding-bottom: .75rem; border-bottom: 1px solid var(--gl2); }
+.feedback-quote::before { content: '"'; }
+.feedback-quote::after { content: '"'; }
+.feedback-response { font-size: .88rem; color: var(--is); line-height: 1.6; }
+.themes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+.theme-item { padding: 1.25rem; background: var(--wh); border-radius: 14px; border: 1px solid var(--gl2); }
+.theme-icon { font-size: 1.75rem; display: block; margin-bottom: .6rem; }
+.theme-item strong { font-size: .95rem; display: block; margin-bottom: .4rem; color: var(--ink); }
+.theme-item p { font-size: .88rem; color: var(--is); line-height: 1.6; }
+.about-tag { display: inline-block; background: var(--gl); color: var(--gd); font-size: .8rem; font-weight: 600; padding: .3rem .85rem; border-radius: 100px; margin: .2rem; }
