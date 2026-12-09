@@ -7,7 +7,6 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
 <nav>
   <div class="logo" onclick="window.location='index.html'">🌿 <span>EcoTech</span>Youth</div>
   <button class="ham" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
@@ -16,10 +15,7 @@
     <li><a href="jobs.html">Green Jobs</a></li>
     <li><a href="learn.html" class="active">Learn</a></li>
     <li><a href="community.html">Community</a></li>
-    <li><a href="pitch.html">Pitch Deck</a></li>
-    <li><a href="enterprise.html">Business Model</a></li>
-    <li><a href="submit.html">Submit Project</a></li>
-    <li><a href="index.html#" class="cta">Join Free</a></li>
+    <li><a href="about.html">About</a></li>
   </ul>
 </nav>
 
@@ -27,12 +23,15 @@
   <div class="container">
     <div class="section-label">Learning Hub</div>
     <h1>Build Skills the Green Economy Needs</h1>
-    <p>12 free courses across technology, business, agriculture, environment, media and wellbeing. Click any course to see the full syllabus, modules and learning outcomes.</p>
+    <p>12 free courses covering technology, business, agriculture, environment, media and wellbeing — all built for the Rwandan context. Click any course to see the full module list and learning outcomes.</p>
   </div>
 </div>
 
 <section>
   <div class="container">
+    <div style="background:var(--gl);border-radius:12px;padding:1rem 1.5rem;margin-bottom:2rem;font-size:.88rem;color:var(--gd);line-height:1.7">
+      📌 <strong>About these courses:</strong> All 12 courses are designed specifically for Rwandan youth entering the green economy. Course content references Rwanda's NDCs, Vision 2050, and real green sectors active in Rwanda today. These are free to browse and will be available to enrolled users as EcoTech Youth moves through Phase 1.
+    </div>
     <div class="filters" id="course-filters">
       <button class="filter-btn active" data-cat="all">All Courses</button>
       <button class="filter-btn" data-cat="Technology">💻 Technology</button>
@@ -91,10 +90,9 @@
   <div class="footer-links">
     <a href="index.html">Home</a><a href="jobs.html">Green Jobs</a>
     <a href="learn.html">Learn</a><a href="community.html">Community</a>
-    <a href="pitch.html">Pitch Deck</a><a href="enterprise.html">Business Model</a>
-    <a href="submit.html">Submit Project</a>
+    <a href="about.html">About</a>
   </div>
-  <p class="footer-copy">🌿 EcoTech Youth · Built for MKU × University of Westminster × ACE Creative Economy Hackathon · 27 November 2024</p>
+  <p class="footer-copy">🌿 EcoTech Youth · Built by an MKU Computer Science Student · Kigali, Rwanda</p>
 </footer>
 
 <script src="js/main.js"></script>
@@ -142,7 +140,6 @@ function openCourse(i) {
     <span style="background:rgba(255,255,255,.2);color:#fff;font-size:.78rem;font-weight:600;padding:.3rem .75rem;border-radius:100px">${c.lvl}</span>
     <span style="background:rgba(255,255,255,.2);color:#fff;font-size:.78rem;font-weight:600;padding:.3rem .75rem;border-radius:100px">${c.cat}</span>`;
   document.getElementById('cm-desc').textContent = c.desc;
-
   if (c.prog > 0) {
     document.getElementById('cm-prog-wrap').style.display = 'block';
     const done = Math.round(c.mods * c.prog / 100);
@@ -152,14 +149,12 @@ function openCourse(i) {
   } else {
     document.getElementById('cm-prog-wrap').style.display = 'none';
   }
-
   const done = Math.round(c.mods * c.prog / 100);
   document.getElementById('cm-modules').innerHTML = c.modules.map((m, mi) => `
     <div class="module-item">
       <div class="module-num ${mi < done ? 'module-done' : ''}">${mi < done ? '✓' : mi + 1}</div>
       <span>${m}</span>
     </div>`).join('');
-
   document.getElementById('cm-outcomes').innerHTML = c.outcomes.map(o => `<li>${o}</li>`).join('');
   document.getElementById('cm-start-btn').textContent = c.prog > 0 ? 'Continue Where You Left Off' : 'Start This Course Free';
   document.getElementById('cm-start-btn').onclick = () => {
